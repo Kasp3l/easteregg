@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astro Mug Lab – ukryty portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="logo" id="logo" title="Astro Mug Lab">Astro Mug Lab</div>
+    <nav class="nav">
+      <a href="#vibes">Atmosfera</a>
+      <a href="#how">Jak działa</a>
+      <a href="#lab">Laboratorium</a>
+    </nav>
+    <a class="pill" href="#lab">Otwórz laboratorium</a>
+  </header>
+
+  <main>
+    <section id="vibes" class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">Laboratorium cichych cudów</p>
+        <h1>Wlej swoje pomysły do kubka i patrz, jak zmieniają wszechświat.</h1>
+        <p class="lede">Minimalna stronka, maksymalna ciekawość. Zostaw tu swoje mikropomysły albo złap gotową inspirację.</p>
+        <div class="cta-row">
+          <button class="btn" data-egg-trigger>Podlej kreatywność</button>
+          <a class="ghost" href="#how">Zobacz jak to działa</a>
+        </div>
+      </div>
+      <div class="hero__art" id="hero-art" title="Laboratoryjny kubek reaguje na dotyk">
+        <div class="orb"></div>
+        <div class="cup">☕️</div>
+      </div>
+    </section>
+
+    <section id="how" class="cards">
+      <article class="card">
+        <p class="tag">01</p>
+        <h3>Złap iskry</h3>
+        <p>Inspiracje wpadają do kubka – kawa, kosmos i trochę glitchu.</p>
+      </article>
+      <article class="card">
+        <p class="tag">02</p>
+        <h3>Pomieszaj</h3>
+        <p>Codzienny HTML, CSS i odrobina JS. Zero buildów, zero zależności.</p>
+      </article>
+      <article class="card">
+        <p class="tag">03</p>
+        <h3>Wypuść na orbitę</h3>
+        <p>Otwórz `public/index.html` lub odpal prosty serwer i jesteś w domu.</p>
+      </article>
+    </section>
+
+    <section id="lab" class="lab">
+      <div class="lab__head">
+        <div>
+          <p class="eyebrow">Laboratorium pomysłów</p>
+          <h2>Notatnik mikropomysłów + szybkie inspiracje kawowe.</h2>
+          <p class="muted">Dodaj krótki pomysł na nadruk, hasło lub mikro-eksperyment. Zostaje w przeglądarce (localStorage), więc możesz wrócić później.</p>
+        </div>
+        <div class="lab__stats">
+          <div class="chip">Zapisanych: <span id="idea-count">0</span></div>
+          <div class="chip" id="idea-last">Ostatnia: —</div>
+        </div>
+      </div>
+
+      <form class="idea-form" id="idea-form">
+        <input type="text" id="idea-input" name="idea" maxlength="120" placeholder="Dodaj pomysł na nadruk / hasło / mikro-eksperyment" required>
+        <button type="submit" class="btn">Zapisz pomysł</button>
+        <button type="button" class="ghost" id="idea-random">Losuj inspirację</button>
+      </form>
+
+      <ul class="idea-list" id="idea-list"></ul>
+    </section>
+
+    <section id="hint" class="callout">
+      <div>
+        <p class="eyebrow">Tryb skupienia</p>
+        <h2>Twoje notatki zostają lokalnie. Zero kont, zero chmury.</h2>
+        <p class="muted">Dodawaj, losuj, wracaj, gdy masz ochotę. Strona reaguje na rytm pracy, ale nie wszystko widać na pierwszy rzut oka.</p>
+      </div>
+      <button class="btn" data-egg-trigger>Odśwież energię</button>
+    </section>
+  </main>
+
+  <div class="egg-modal" id="egg-modal" aria-hidden="true">
+    <div class="egg-modal__backdrop"></div>
+    <div class="egg-modal__content" role="dialog" aria-label="Sekretny komunikat">
+      <div class="egg-header">
+        <p class="tag">Rezonans</p>
+        <button class="close" id="egg-close" aria-label="Zamknij">×</button>
+      </div>
+      <h3 id="egg-title">Tryb rezonansu</h3>
+      <p id="egg-body">Krótka wiadomość z laboratorium.</p>
+      <p class="micro">Zamknij klikając tło lub Escape.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
